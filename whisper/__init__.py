@@ -148,7 +148,7 @@ def load_model(
         io.BytesIO(checkpoint_file) if in_memory else open(checkpoint_file, "rb")
     ) as fp:
         kwargs = {"weights_only": True} if torch.__version__ >= "1.13" else {}
-        checkpoint = torch.load(fp, map_location=device, **kwargs)
+        checkpoint = torch.load(fp, map_location=device, **kwargs, weights_only=True)
     del checkpoint_file
 
     dims = ModelDimensions(**checkpoint["dims"])
